@@ -306,7 +306,6 @@ argChoice.addEventListener('click', (e) => {
     
     if (e.target.closest('#clear')) {
         argConstruction = []
-        console.log(argChoice.innerHTML)
         argChoice.innerHTML = `
             <button id="clear">
                 <img draggable="false" src="./img/construction/hammer.png" alt="Кнопка" width="100">
@@ -442,6 +441,41 @@ buttonsHowRaid.forEach(button => {
                 gunpowder.innerText = (explosivesSulfur.bobovka) / 2
                 coal.innerText = (explosivesSulfur.bobovka / 2) * 3
                 button.classList.add('active')
+                break
+        }
+    })
+})
+
+
+
+
+// Магазин в бандитке
+// скрап = (количество чего то / сколько надо магазину) * сколько получешь
+const banditStoreButton = document.querySelectorAll('.banditStore button')
+
+banditStoreButton.forEach(button => {
+    button.addEventListener('click', () => {
+        const inputBandit = document.querySelectorAll('.banditStore input')
+        const h1Bandit = document.querySelectorAll('.banditStore h1')
+        switch(button.id) {
+            case 'cornButton':
+                h1Bandit[0].innerText = Math.round((inputBandit[0].value / 15) * 10)
+                
+                break
+            
+            case 'clothButton':
+                h1Bandit[1].innerText = Math.round((inputBandit[1].value / 80) * 10)
+                
+                break
+            
+            case 'salmonButton':
+                h1Bandit[2].innerText = Math.round((inputBandit[2].value / 1) * 5)
+                
+                break
+            
+            case 'fertilizerButton':
+                h1Bandit[3].innerText = Math.round((inputBandit[3].value / 2) * 3)
+                
                 break
         }
     })
