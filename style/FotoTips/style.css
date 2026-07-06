@@ -1,0 +1,24 @@
+/* Foto tips */
+.block-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    margin-top: 100px;
+}
+
+
+
+.block-foto__foto,
+.block-foto__gif {
+    margin-top: 100px;
+    margin-bottom: 100px;
+
+    border-radius: 20px;
+    border: 2px solid var(--text-color);
+
+    width: 80%;
+    
+    animation: start 1s ease forwards;
+}

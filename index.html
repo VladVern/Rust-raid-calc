@@ -1,240 +1,261 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" href="./img/rustIco/rustIco.png" type="image/png">
-        <title>Calculate raid</title>
+<!DOCTYPE html>
+<html lang="en">
 
-        <link rel="stylesheet" href="./style/style.css">
-    </head>
-    <body>
-        <div class="wrapper">
-            <main>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./img/rustIco/rustIco.png" type="image/png">
+    <title>Calculate raid</title>
 
-                <!-- Калькулятор -->
-                <section class="calculate">
-                    
-                    <!-- Выбор рейды -->
-                    <div class="raid">
-                        <div class="btnRaid">
-                            <button id="rocket" class="active">
-                                <img src="./img/raid/rocket.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="c4">
-                                <img src="./img/raid/c4.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="ammoExplosives">
-                                <img src="./img/raid/expAmmp.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="propan">
-                                <img src="./img/raid/propan.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="sochel">
-                                <img src="./img/raid/sachel.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="bobovka">
-                                <img src="./img/raid/bobovka.webp" alt="Кнопка" width="100">
-                            </button>
-                        </div>
-                    </div>
+    <!-- Main -->
+    <link rel="stylesheet" href="./style/Main/style.css">
+    <!-- Calculate raid -->
+    <link rel="stylesheet" href="./style/CalculateRaid/style.css">
+    <!-- Raid Cost -->
+    <link rel="stylesheet" href="./style/RaidCost/style.css">
+    <!-- Bandit Store -->
+    <link rel="stylesheet" href="./style/BanditStore/style.css">
+    <!-- Foto Tips -->
+    <link rel="stylesheet" href="./style/FotoTips/style.css">
+</head>
 
-                    <!-- Добавления конструкций -->
-                    <div class="construction">
-                        <div class="btnConstruction">
-                            <button id="mvkWals">
-                                <img draggable="false" src="./img/construction/mvk.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="metallWals">
-                                <img draggable="false" src="./img/construction/metall.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="stoneWals">
-                                <img draggable="false" src="./img/construction/stone.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="woodWals">
-                                <img draggable="false" src="./img/construction/wood.webp" alt="Кнопка" width="100">
-                            </button>
+<body>
+    <div class="wrapper">
+        <main>
+            <!-- Raid Calculate -->
+            <section class="calculate-raid">
 
-
-                            <button id="mvkDoor">
-                                <img draggable="false" src="./img/construction/mvkDoor.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="garageDoor">
-                                <img draggable="false" src="./img/construction/garageDoor.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="metallDoor">
-                                <img draggable="false" src="./img/construction/metallDoor.webp" alt="Кнопка" width="100">
-                            </button>
-                            <button id="woodDoor">
-                                <img draggable="false" src="./img/construction/woodDoor.webp" alt="Кнопка" width="100">
-                            </button>
-
-                            
-                            <button id="vitrina">
-                                <img draggable="false" src="./img/construction/vitrina.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="windowWood">
-                                <img draggable="false" src="./img/construction/wall.window.bars.wood.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="windowMetall">
-                                <img draggable="false" src="./img/construction/window.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="windowMetall">
-                                <img draggable="false" src="./img/construction/wall.window.glass.reinforced.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="ironLoophole">
-                                <img draggable="false" src="./img/construction/shutter.metal.embrasure.b.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="windowMvk">
-                                <img draggable="false" src="./img/construction/wall.window.bars.toptier.png" alt="Кнопка" width="100">
-                            </button>
-
-                            <button id="woodbigWalls">
-                                <img draggable="false" src="./img/construction/wall.external.high.png" alt="Кнопка" width="100">
-                            </button>
-                            <button id="stonebigWalls">
-                                <img draggable="false" src="./img/construction/wall.external.high.stone.png" alt="Кнопка" width="100">
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Вывод конструкций который выбрали -->
-                    <div class="argChoice">
-                        <button id="clear">
-                            <img class="image" draggable="false" src="./img/construction/hammer.png" alt="Кнопка" width="100">
-                        </button>
-                    </div>
-                    
-                    <!-- Результат калькулятора -->
-                    <div class="result">
-                        <div class="raidCost">
-                            <img draggable="false" src="./img/raid/rocket.png" alt="Рейда" width="100">
-                            <h1>0</h1>
-                        </div>
-                        <div class="sulfurCost">
-                            <img draggable="false" src="./img/raid/sulfur.png" alt="Сера" width="100">
-                            <h1>0</h1>
-                        </div>
-                        <div class="coalCost">
-                            <img draggable="false" src="./img/raid/coal.png" alt="Уголь" width="100">
-                            <h1>0</h1>
-                        </div>
-                        <h1 class="h">=</h1>
-                        <div class="gunpowderCost">
-                            <img draggable="false" src="./img/raid/gunpowder.png" alt="Порох" width="100">
-                            <h1>0</h1>
-                        </div>
-                    </div>
-                    
-                    <!-- Крутящяяся картинка на фоне -->
-                    <img class="rustIco" src="./img/rustIco/rustIco.png" alt="">
-
-                </section>
-                
-                <!-- Узнать сколько стоит рейда -->
-                <section class="howMuch">
-                    
-                    <!-- Выбор рейды -->
-                    <div class="btnHowRaid">
+                <!-- Choice raid -->
+                <div class="calculate-raid__raid">
+                    <div class="calculate-raid__raid-button">
                         <button id="rocket" class="active">
-                            <img src="./img/raid/rocket.png" alt="Кнопка" width="100">
+                            <img src="./img/raid/rocket.png" alt="Button" width="100">
                         </button>
                         <button id="c4">
-                            <img src="./img/raid/c4.png" alt="Кнопка" width="100">
+                            <img src="./img/raid/c4.png" alt="Button" width="100">
                         </button>
                         <button id="ammoExplosives">
-                            <img src="./img/raid/expAmmp.png" alt="Кнопка" width="100">
+                            <img src="./img/raid/expAmmp.png" alt="Button" width="100">
                         </button>
                         <button id="propan">
-                            <img src="./img/raid/propan.webp" alt="Кнопка" width="100">
+                            <img src="./img/raid/propan.webp" alt="Button" width="100">
                         </button>
                         <button id="sochel">
-                            <img src="./img/raid/sachel.webp" alt="Кнопка" width="100">
+                            <img src="./img/raid/sachel.webp" alt="Button" width="100">
                         </button>
                         <button id="bobovka">
-                            <img src="./img/raid/bobovka.webp" alt="Кнопка" width="100">
+                            <img src="./img/raid/bobovka.webp" alt="Button" width="100">
                         </button>
                     </div>
+                </div>
 
-                    <!-- Результат выбора -->
-                    <div class="resultHowMuch">
-                        <div class="howMuchResult">
-                            <img draggable="false" src="./img/raid/sulfur.png" alt="Сера" width="100">
-                            <h1 class="sulfurResult">1400</h1>
-                        </div>
-                        <div class="howMuchResult">
-                            <img draggable="false" src="./img/raid/coal.png" alt="Уголь" width="100">
-                            <h1 class="coalResult">2100</h1>
-                        </div>
-                        <h1 class="h">=</h1>
-                        <div class="howMuchResult">
-                            <img draggable="false" src="./img/raid/gunpowder.png" alt="Порох" width="100">
-                            <h1 class="gunpowderResult">700</h1>
-                        </div>
-                    </div>
-                </section>
+                <!-- Add Construction -->
+                <div class="calculate-raid__construction">
+                    <div class="calculate-raid__construction-button">
+                        <button id="mvkWals">
+                            <img draggable="false" src="./img/construction/mvk.png" alt="Button" width="100">
+                        </button>
+                        <button id="metallWals">
+                            <img draggable="false" src="./img/construction/metall.webp" alt="Button" width="100">
+                        </button>
+                        <button id="stoneWals">
+                            <img draggable="false" src="./img/construction/stone.webp" alt="Button" width="100">
+                        </button>
+                        <button id="woodWals">
+                            <img draggable="false" src="./img/construction/wood.webp" alt="Button" width="100">
+                        </button>
 
-                <!-- Магазин в бандитке (ткань удобрения и тд) -->
-                <section class="banditStore">
-                    <div class="corn">
-                        <img src="./img/banditStore/corn.png" alt="corn">
-                        <div class="resultChoice">
-                            <div class="resultBandit">
-                                <h1>0</h1>
-                            </div>
-                            <div class="choice">
-                                <button id="cornButton" class="cornButton">ОБЩИТАТЬ</button>
-                                <input type="text">
-                            </div>
+
+                        <button id="mvkDoor">
+                            <img draggable="false" src="./img/construction/mvkDoor.webp" alt="Button" width="100">
+                        </button>
+                        <button id="garageDoor">
+                            <img draggable="false" src="./img/construction/garageDoor.webp" alt="Button" width="100">
+                        </button>
+                        <button id="metallDoor">
+                            <img draggable="false" src="./img/construction/metallDoor.webp" alt="Button" width="100">
+                        </button>
+                        <button id="woodDoor">
+                            <img draggable="false" src="./img/construction/woodDoor.webp" alt="Button" width="100">
+                        </button>
+
+
+                        <button id="vitrina">
+                            <img draggable="false" src="./img/construction/vitrina.png" alt="Button" width="100">
+                        </button>
+                        <button id="windowWood">
+                            <img draggable="false" src="./img/construction/wall.window.bars.wood.png" alt="Button" width="100">
+                        </button>
+                        <button id="windowMetall">
+                            <img draggable="false" src="./img/construction/window.png" alt="Button" width="100">
+                        </button>
+                        <button id="windowMetall">
+                            <img draggable="false" src="./img/construction/wall.window.glass.reinforced.png" alt="Button" width="100">
+                        </button>
+                        <button id="ironLoophole">
+                            <img draggable="false" src="./img/construction/shutter.metal.embrasure.b.png" alt="Button" width="100">
+                        </button>
+                        <button id="windowMvk">
+                            <img draggable="false" src="./img/construction/wall.window.bars.toptier.png" alt="Button" width="100">
+                        </button>
+
+                        <button id="woodbigWalls">
+                            <img draggable="false" src="./img/construction/wall.external.high.png" alt="Button" width="100">
+                        </button>
+                        <button id="stonebigWalls">
+                            <img draggable="false" src="./img/construction/wall.external.high.stone.png" alt="Button" width="100">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Choiced constructions -->
+                <div class="calculate-raid__choiced">
+                    <button id="clear">
+                        <img class="image" draggable="false" src="./img/construction/hammer.png" alt="Button" width="100">
+                    </button>
+                </div>
+
+                <!-- Result calculate -->
+                <div class="calculate-raid__result">
+                    <div class="calculate-raid__result-raid-cost">
+                        <img draggable="false" src="./img/raid/rocket.png" alt="Рейда" width="100">
+                        <h1>0</h1>
+                    </div>
+                    <div class="calculate-raid__result-sulfur-cost">
+                        <img draggable="false" src="./img/raid/sulfur.png" alt="Сера" width="100">
+                        <h1>0</h1>
+                    </div>
+                    <div class="calculate-raid__result-coal-cost">
+                        <img draggable="false" src="./img/raid/coal.png" alt="Уголь" width="100">
+                        <h1>0</h1>
+                    </div>
+                    <h1>=</h1>
+                    <div class="calculate-raid__result-gunpowder-cost">
+                        <img draggable="false" src="./img/raid/gunpowder.png" alt="Порох" width="100">
+                        <h1>0</h1>
+                    </div>
+                </div>
+
+                <!-- Rotate img -->
+                <img class="calculate-raid__rust-ico" src="./img/rustIco/rustIco.png" alt="">
+
+            </section>
+
+            <!-- Raid Cost -->
+            <section class="raid-cost">
+
+                <!-- Choice Raid -->
+                <div class="raid-cost__choice-raid">
+                    <button id="rocket" class="active">
+                        <img src="./img/raid/rocket.png" alt="Button" width="100">
+                    </button>
+                    <button id="c4">
+                        <img src="./img/raid/c4.png" alt="Button" width="100">
+                    </button>
+                    <button id="ammoExplosives">
+                        <img src="./img/raid/expAmmp.png" alt="Button" width="100">
+                    </button>
+                    <button id="propan">
+                        <img src="./img/raid/propan.webp" alt="Button" width="100">
+                    </button>
+                    <button id="sochel">
+                        <img src="./img/raid/sachel.webp" alt="Button" width="100">
+                    </button>
+                    <button id="bobovka">
+                        <img src="./img/raid/bobovka.webp" alt="Button" width="100">
+                    </button>
+                </div>
+
+                <!-- Result choice -->
+                <div class="raid-cost__result">
+                    <div class="raid-cost__result-text-img">
+                        <img draggable="false" src="./img/raid/sulfur.png" alt="Sulfur" width="100">
+                        <h1 class="raid-cost__result-sulfur">1400</h1>
+                    </div>
+                    <div class="raid-cost__result-text-img">
+                        <img draggable="false" src="./img/raid/coal.png" alt="Coal" width="100">
+                        <h1 class="raid-cost__result-coal">2100</h1>
+                    </div>
+                    <h1>=</h1>
+                    <div class="raid-cost__result-text-img">
+                        <img draggable="false" src="./img/raid/gunpowder.png" alt="Gunpowder" width="100">
+                        <h1 class="raid-cost__result-gunpowder">700</h1>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bandit Store -->
+            <section class="bandit-store">
+                <div class="bandit-store__corn">
+                    <img class="bandit-store__foto" src="./img/banditStore/corn.png" alt="corn">
+                    <div class="bandit-store__result">
+                        <div class="bandit-store__result-text">
+                            <h1>0</h1>
+                        </div>
+                        <div class="bandit-store__result-input">
+                            <button id="cornButton">RESULT</button>
+                            <input type="text">
                         </div>
                     </div>
-                    <div class="cloth">
-                        <img src="./img/banditStore/cloth.png" alt="cloth">
-                        <div class="resultChoice">
-                            <div class="resultBandit">
-                                <h1>0</h1>
-                            </div>
-                            <div class="choice">
-                                <button id="clothButton" class="clothButton">ОБЩИТАТЬ</button>
-                                <input type="text">
-                            </div>
+                </div>
+
+                <div class="bandit-store__cloth">
+                    <img class="bandit-store__foto" src="./img/banditStore/cloth.png" alt="cloth">
+                    <div class="bandit-store__result">
+                        <div class="bandit-store__result-text">
+                            <h1>0</h1>
+                        </div>
+                        <div class="bandit-store__result-input">
+                            <button id="clothButton">RESULT</button>
+                            <input type="text">
                         </div>
                     </div>
-                    <div class="salmon">
-                        <img src="./img/banditStore/fish.salmon.png" alt="salmon">
-                        <div class="resultChoice">
-                            <div class="resultBandit">
-                                <h1>0</h1>
-                            </div>
-                            <div class="choice">
-                                <button id="salmonButton" class="salmonButton">ОБЩИТАТЬ</button>
-                                <input type="text">
-                            </div>
+                </div>
+
+                <div class="bandit-store__salmon">
+                    <img class="bandit-store__foto" src="./img/banditStore/fish.salmon.png" alt="salmon">
+                    <div class="bandit-store__result">
+                        <div class="bandit-store__result-text">
+                            <h1>0</h1>
+                        </div>
+                        <div class="bandit-store__result-input">
+                            <button id="salmonButton">RESULT</button>
+                            <input type="text">
                         </div>
                     </div>
-                    <div class="fertilizer">
-                        <img src="./img/banditStore/fertilizer.png" alt="fertilizer">
-                        <div class="resultChoice">
-                            <div class="resultBandit">
-                                <h1>0</h1>
-                            </div>
-                            <div class="choice">
-                                <button id="fertilizerButton" class="fertilizerButton">ОБЩИТАТЬ</button>
-                                <input type="text">
-                            </div>
+                </div>
+
+                <div class="bandit-store__fertilizer">
+                    <img class="bandit-store__foto" src="./img/banditStore/fertilizer.png" alt="fertilizer">
+                    <div class="bandit-store__result">
+                        <div class="bandit-store__result-text">
+                            <h1>0</h1>
+                        </div>
+                        <div class="bandit-store__result-input">
+                            <button id="fertilizerButton">RESULT</button>
+                            <input type="text">
                         </div>
                     </div>
-                </section>
-                
-                <!-- Фотографии подсказки -->
-                <section class="img">
-                    <img src="./img/rustHelps/card.png" alt="helps">
-                    <img src="./img/rustHelps/image.png" alt="helps">
-                    <img class="gif" src="./img/fun/rust-dance-wipe-hype.gif" alt="fun">
-                </section>
-            </main>
-        </div>
-        
-        <script src="./script/main.js"></script>
-    </body>
-    </html>
+                </div>
+            </section>
+
+            <!-- Foto tips -->
+            <section class="block-foto">
+                <img class="block-foto__foto" src="./img/rustHelps/card.png" alt="helps">
+                <img class="block-foto__foto" src="./img/rustHelps/image.png" alt="helps">
+
+                <img class="block-foto__gif" src="./img/fun/rust-dance-wipe-hype.gif" alt="fun">
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Main script (with global variables) Calculate Raide -->
+    <script src="./script/CalculateRaid/script.js"></script>
+    <!-- Raid Cost -->
+    <script src="./script/RaidCost/script.js"></script>
+    <!-- Bandit Store -->
+    <script src="./script/BanditStore/script.js"></script>
+</body>
+
+</html>

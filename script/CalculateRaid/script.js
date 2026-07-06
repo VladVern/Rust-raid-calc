@@ -1,12 +1,4 @@
-// Все нужные переменные
-
-// Конструкции которые будут обчисляться
-let argConstruction = []
-
-// Какой рейдой будут рейдить
-let explosive = 'rocket'
-
-// Сколько стоит рейда
+// All global variables
 const explosivesSulfur = {
     rocket: 1400,
     c4: 2200,
@@ -16,7 +8,6 @@ const explosivesSulfur = {
     propan: 900,
 }
 
-// Количество рейды на конструкции
 const builds = {
     wals: {
         mvk: {
@@ -174,22 +165,22 @@ const builds = {
     },
 }
 
+// --------------------------------------------------------
 
 
-// Добавление в масив
+
 const addToArg = (mass, el) => { 
     mass.push(el)
 }
 
 
 
-// Калькулятор рейда
+let argConstruction = []
+let explosive = 'rocket'
 function calculate(argConstruction = [], explosive, explosivesSulfur, builds) {
-    // Уголь и порох
     let gunpowder = 0
     let coal = 0
 
-    // Количество рейды
     const raidCounter = argConstruction.reduce((acc, el) => {
         switch(el) {
             case 'mvkWals':
@@ -231,7 +222,6 @@ function calculate(argConstruction = [], explosive, explosivesSulfur, builds) {
         }
     }, 0)
 
-    // Проверка и вывод данных
     if (!raidCounter) {
         return {
             raidCounter: `${0}`, 
@@ -264,12 +254,10 @@ function calculate(argConstruction = [], explosive, explosivesSulfur, builds) {
 
 
 
-// Кнопки добавления конструкций и полная очистка
-const argChoice = document.querySelector('.argChoice')
-const buttonsConstruction = document.querySelectorAll('.btnConstruction button')
-const clearButton = document.querySelector('.argChoice #clear')
+const raidChoiced = document.querySelector('.calculate-raid__choiced')
+const buttonsConstruction = document.querySelectorAll('.calculate-raid__construction-button button')
+const clearButton = document.querySelector('.calculate-raid__choiced #clear')
 
-// Добавление и одиночное удаление кнопок и звук ремува
 buttonsConstruction.forEach(button => {
     button.addEventListener('click', () => {
         const img = button.querySelector('img')
@@ -294,25 +282,23 @@ buttonsConstruction.forEach(button => {
             changeResult()
         })
 
-        argChoice.appendChild(newButton)
+        raidChoiced.appendChild(newButton)
     })
 })
 
-// Удаление всех кнопок
-argChoice.addEventListener('click', (e) => {
+raidChoiced.addEventListener('click', (e) => {
     if (!argConstruction.length) {
         return
     }
     
     if (e.target.closest('#clear')) {
         argConstruction = []
-        argChoice.innerHTML = `
+        raidChoiced.innerHTML = `
             <button id="clear">
-                <img draggable="false" src="./img/construction/hammer.png" alt="Кнопка" width="100">
+                <img draggable="false" src="./img/construction/hammer.png" alt="Button" width="100">
             </button>
         `
 
-        // Звук ремува
         const randomAudio = Math.floor(Math.random() * (2 - 0 + 1)) + 0
         const argAudio = [
             './sound/rem1.m4a',
@@ -329,57 +315,10 @@ argChoice.addEventListener('click', (e) => {
 
 
 
-// Кнопка рейды
-const buttonsRaid = document.querySelectorAll('.btnRaid button')
-const img = document.querySelector('.raidCost img')
-
-buttonsRaid.forEach(button => {
-    button.addEventListener('click', () => {
-        let id = button.id
-        explosive = id
-
-        buttonsRaid.forEach(el => {
-            el.classList.remove('active')
-        })
-
-        switch(id) {
-            case 'rocket':
-                img.src = './img/raid/rocket.png'
-                button.classList.add('active')
-                break
-            case 'c4':
-                img.src = './img/raid/c4.png'
-                button.classList.add('active')
-                break
-            case 'ammoExplosives':
-                img.src = './img/raid/expAmmp.png'
-                button.classList.add('active')
-                break
-            case 'propan':
-                img.src = './img/raid/propan.webp'
-                button.classList.add('active')
-                break
-            case 'sochel':
-                img.src = './img/raid/sachel.webp'
-                button.classList.add('active')
-                break
-            case 'bobovka':
-                img.src = './img/raid/bobovka.webp'
-                button.classList.add('active')
-                break
-        }
-
-        changeResult()
-    })
-})
-
-
-
-// Функция для смены результата рейда
-const raidCost = document.querySelector('.raidCost h1')
-const sulfurCost = document.querySelector('.sulfurCost h1')
-const coalCost = document.querySelector('.coalCost h1')
-const gunpowderCost = document.querySelector('.gunpowderCost h1')
+const raidCost = document.querySelector('.calculate-raid__result-raid-cost h1')
+const sulfurCost = document.querySelector('.calculate-raid__result-sulfur-cost h1')
+const coalCost = document.querySelector('.calculate-raid__result-coal-cost h1')
+const gunpowderCost = document.querySelector('.calculate-raid__result-gunpowder-cost h1')
 
 function changeResult() {
     let calc = (calculate(argConstruction, explosive, explosivesSulfur, builds))
@@ -391,92 +330,46 @@ function changeResult() {
 
 
 
-// Узнать сколько стоит рейда
-const buttonsHowRaid = document.querySelectorAll('.btnHowRaid button')
-const sulfur = document.querySelector('.sulfurResult')
-const coal = document.querySelector('.coalResult')
-const gunpowder = document.querySelector('.gunpowderResult')
+const buttonsRaid = document.querySelectorAll('.calculate-raid__raid-button button')
 
-buttonsHowRaid.forEach(button => {
+buttonsRaid.forEach(button => {
+    const raidCostImg = document.querySelector('.calculate-raid__result-raid-cost img')
+    
     button.addEventListener('click', () => {
         let id = button.id
-        
-        buttonsHowRaid.forEach(el => {
+        explosive = id
+
+        buttonsRaid.forEach(el => {
             el.classList.remove('active')
         })
 
         switch(id) {
             case 'rocket':
-                sulfur.innerText = explosivesSulfur.rocket
-                gunpowder.innerText = (explosivesSulfur.rocket) / 2
-                coal.innerText = (explosivesSulfur.rocket / 2) * 3
+                raidCostImg.src = './img/raid/rocket.png'
                 button.classList.add('active')
                 break
             case 'c4':
-                sulfur.innerText = explosivesSulfur.c4
-                gunpowder.innerText = (explosivesSulfur.c4) / 2
-                coal.innerText = (explosivesSulfur.c4 / 2) * 3
+                raidCostImg.src = './img/raid/c4.png'
                 button.classList.add('active')
                 break
             case 'ammoExplosives':
-                sulfur.innerText = explosivesSulfur.ammoExplosives
-                gunpowder.innerText = (explosivesSulfur.ammoExplosives) / 2
-                coal.innerText = (explosivesSulfur.ammoExplosives / 2) * 3
+                raidCostImg.src = './img/raid/expAmmp.png'
                 button.classList.add('active')
                 break
             case 'propan':
-                sulfur.innerText = explosivesSulfur.propan
-                gunpowder.innerText = (explosivesSulfur.propan) / 2
-                coal.innerText = (explosivesSulfur.propan / 2) * 3
+                raidCostImg.src = './img/raid/propan.webp'
                 button.classList.add('active')
                 break
             case 'sochel':
-                sulfur.innerText = explosivesSulfur.sochel
-                gunpowder.innerText = (explosivesSulfur.sochel) / 2
-                coal.innerText = (explosivesSulfur.sochel / 2) * 3
+                raidCostImg.src = './img/raid/sachel.webp'
                 button.classList.add('active')
                 break
             case 'bobovka':
-                sulfur.innerText = explosivesSulfur.bobovka
-                gunpowder.innerText = (explosivesSulfur.bobovka) / 2
-                coal.innerText = (explosivesSulfur.bobovka / 2) * 3
+                raidCostImg.src = './img/raid/bobovka.webp'
                 button.classList.add('active')
                 break
         }
-    })
-})
 
-
-
-
-// Магазин в бандитке
-// скрап = (количество чего то / сколько надо магазину) * сколько получешь
-const banditStoreButton = document.querySelectorAll('.banditStore button')
-
-banditStoreButton.forEach(button => {
-    button.addEventListener('click', () => {
-        const inputBandit = document.querySelectorAll('.banditStore input')
-        const h1Bandit = document.querySelectorAll('.banditStore h1')
-        switch(button.id) {
-            case 'cornButton':
-                h1Bandit[0].innerText = Math.round((inputBandit[0].value / 15) * 10)
-                
-                break
-            
-            case 'clothButton':
-                h1Bandit[1].innerText = Math.round((inputBandit[1].value / 80) * 10)
-                
-                break
-            
-            case 'salmonButton':
-                h1Bandit[2].innerText = Math.round((inputBandit[2].value / 1) * 5)
-                
-                break
-            
-            case 'fertilizerButton':
-                h1Bandit[3].innerText = Math.round((inputBandit[3].value / 2) * 3)
-                
-                break
-        }
+        changeResult()
     })
 })

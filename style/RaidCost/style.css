@@ -1,0 +1,121 @@
+/* Raid Cost */
+.raid-cost {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-content: center;
+    grid-template-areas:
+        "raid"
+        "result";
+
+    background: var(--panel-color);
+
+    margin-top: 100px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 30px;
+
+    width: 100%;
+    max-width: 1004px;
+
+    border-radius: 10px;
+
+    box-shadow: 5px 5px 20px black;
+
+    animation: start 1s ease forwards;
+}
+
+
+
+/* Choice raid */
+.raid-cost__choice-raid {
+    grid-area: raid;
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px 100px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.raid-cost__choice-raid button {
+    background: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.raid-cost__choice-raid button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+
+
+/* Result choice */
+.raid-cost__result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.raid-cost__result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.raid-cost__result:nth-child(1) {
+    margin-left: 80px;
+}
+
+.raid-cost__result-text-img {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+
+    width: 250px;
+}
+
+
+
+/* 1416 */
+@media (max-width: 1416px) {
+    .raid-cost {
+        width: 90%;
+        height: auto;
+        max-width: none;
+    }
+
+    .raid-cost__choice-raid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+    }
+
+    .raid-cost__result {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        width: 100%;
+
+        margin-top: 20px;
+        padding: 15px 0;
+
+        height: auto;
+
+        border-radius: 20px;
+    }
+
+    .raid-cost__result:nth-child(1) {
+        margin-left: 0px;
+    }
+}

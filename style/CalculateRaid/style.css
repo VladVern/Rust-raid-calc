@@ -1,0 +1,282 @@
+/* Rotate foto */
+@keyframes rust-ico {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+/* Calculate Raid */
+.calculate-raid {
+    display: grid;
+    grid-template-columns: 280px 720px;
+    grid-template-rows: 100px 1fr 1fr;
+    grid-template-areas:
+        "raid constr"
+        "arg arg"
+        "result result";
+    align-items: center;
+    justify-content: center;
+
+    background: var(--panel-color);
+
+    padding-top: 90px;
+    margin-top: 100px;
+
+    max-width: 1004px;
+    max-height: 800px;
+
+    border-radius: 10px;
+
+    box-shadow: 5px 5px 20px black;
+
+    animation: start 1s ease forwards;
+}
+
+
+
+/* Choice Raid */
+.calculate-raid__raid {
+    grid-area: raid;
+
+    margin-left: 20px;
+    margin-top: 100px;
+
+    animation: start 1s ease forwards;
+}
+
+.calculate-raid__raid-button button,
+.calculate-raid__construction button,
+.calculate-raid__result button {
+    background: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.calculate button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+.active {
+    filter: drop-shadow(5px 5px 20px rgba(213, 213, 213, 0.894));
+}
+
+
+
+/* Add Constructions */
+.calculate-raid__construction {
+    grid-area: constr;
+
+    margin-left: 15px;
+    margin-top: 100px;
+
+    animation: start 1s ease forwards;
+}
+
+.calculate-raid__construction-button {
+    margin: 0;
+}
+
+
+
+/* Choiced constructions */
+.calculate-raid__choiced {
+    grid-area: arg;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    margin-top: 180px;
+
+    height: 260px;
+
+    overflow-x: auto;
+
+    display: flex;
+    align-items: start;
+    flex-wrap: wrap;
+
+    animation: start 1s ease forwards;
+}
+
+.calculate-raid__choiced button {
+    border: none;
+
+    background: none;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    animation: start 0.2s ease forwards;
+}
+
+.calculate-raid__choiced button:hover {
+    transform: scale(1.1);
+    transition: 0.2s ease;
+}
+
+.clear {
+    width: 100px;
+    height: 100px;
+}
+
+
+
+/* Result calculate */
+.calculate-raid__result {
+    grid-area: result;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    height: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    animation: start 1s ease forwards;
+}
+
+.calculate-raid__result-raid-cost {
+    margin-left: 30px;
+}
+
+.calculate-raid__result-raid-cost,
+.calculate-raid__result-sulfur-cost,
+.calculate-raid__result-coal-cost,
+.calculate-raid__result-gunpowder-cost {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 300px;
+}
+
+.calculate-raid__result-raid-cost h1,
+.calculate-raid__result-sulfur-cost h1,
+.calculate-raid__result-coal-cost h1,
+.calculate-raid__result-gunpowder-cost h1 {
+    text-shadow: 0px 0px 10px black;
+}
+
+.calculate-raid__result-raid-cost img,
+.calculate-raid__result-sulfur-cost img,
+.calculate-raid__result-coal-cost img,
+.calculate-raid__result-gunpowder-cost img {
+    animation: start 0.2s ease forwards;
+}
+
+.calculate-raid__rust-ico {
+    position: absolute;
+    z-index: -100;
+
+    width: 600px;
+
+    filter: blur(30px);
+
+    animation: start 1s ease forwards;
+    animation: rust-ico 5s linear infinite;
+}
+
+
+
+/* 1416 */
+@media (max-width: 1416px) {
+    .calculate-raid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+            "raid"
+            "constr"
+            "arg"
+            "result";
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+        margin-top: 50px;
+        margin-left: auto;
+        margin-right: auto;
+
+        width: 90%;
+        max-width: none;
+        max-height: none;
+    }
+
+    .calculate-raid__raid,
+    .calculate-raid__construction {
+        margin: 0 auto 0 auto;
+        margin-top: 30px;
+        margin-bottom: 30px;
+
+        max-width: none;
+        width: auto;
+    }
+
+    .calculate-raid__construction-button,
+    .calculate-raid__raid-button {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .calculate-raid__choiced {
+        border-radius: 20px;
+
+        margin-top: 10px;
+    }
+
+    .calculate-raid__result {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        width: 100%;
+
+        margin-top: 20px;
+        height: auto;
+        padding: 15px 0;
+
+        border-radius: 20px;
+    }
+
+    .calculate-raid__result-raid-cost,
+    .calculate-raid__result-sulfur-cost,
+    .calculate-raid__result-coal-cost,
+    .calculate-raid__result-gunpowder-cost {
+        margin: 10px;
+    }
+
+    .calculate-raid__rust-ico {
+        width: 80%;
+    }
+}
+
+
+
+/* 346 */
+@media (max-width: 346px) {
+    .calculate-raid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .calculate-raid__choiced,
+    .calculate-raid__result {
+        width: 90%;
+    }
+}

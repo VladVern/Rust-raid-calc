@@ -1,0 +1,57 @@
+/* Font */
+@font-face {
+    font-family: 'Font';
+    src: url('./font/ProstoOne-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+/* Color */
+:root {
+    --bg-color: #091120;
+    --panel-color: linear-gradient(25deg, rgba(0, 0, 0, 0.267), rgba(1, 1, 1, 0.253));
+    --text-color: #fff8f8;
+}
+
+
+
+/* Body */
+body {
+    font-family: 'Font', sans-serif;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background-color: var(--bg-color);
+
+    color: var(--text-color);
+}
+
+
+
+/* Main */
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+
+/* Start animation */
+@keyframes start {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
